@@ -1,188 +1,193 @@
-# Bài Tập Lớn - Cấu Trúc Dữ Liệu
-## DS_CO1007_SEM_232
+# Graph Algorithms Implementation
+## Bellman-Ford & Traveling Salesman Problem
 
-### Mô tả dự án
-Dự án này triển khai hai thuật toán đồ thị quan trọng trong môn Cấu trúc Dữ liệu:
-1. **Thuật toán Bellman-Ford**: Tìm đường đi ngắn nhất từ một đỉnh nguồn đến các đỉnh khác trong đồ thị có trọng số
-2. **Bài toán người bán hàng (TSP - Traveling Salesman Problem)**: Tìm chu trình Hamilton có tổng trọng số nhỏ nhất sử dụng phương pháp Nhánh và Cận (Branch and Bound)
+[![Language](https://img.shields.io/badge/Language-C++-blue.svg)](https://isocpp.org/)
+[![Standard](https://img.shields.io/badge/C%2B%2B-11-blue.svg)](https://en.wikipedia.org/wiki/C%2B%2B11)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-### Cấu trúc dự án
+### Overview
+A comprehensive C++ implementation of two fundamental graph algorithms for the Data Structures course (DS_CO1007):
+
+1. **Bellman-Ford Algorithm**: Single-source shortest path algorithm that handles weighted graphs, including those with negative edge weights
+2. **Traveling Salesman Problem (TSP)**: Optimal Hamiltonian cycle solution using Branch and Bound optimization technique
+
+### Project Structure
 ```
 ctrr/
-├── main.cpp              # File chương trình chính với các test case
-├── bellman.h             # Header file thuật toán Bellman-Ford
-├── bellman.cpp           # Implementation thuật toán Bellman-Ford
-├── tsm.h                 # Header file thuật toán TSP
-├── tsm.cpp               # Implementation thuật toán TSP
-└── README.md             # File này
+├── main.cpp              # Main program with test cases
+├── bellman.h             # Bellman-Ford algorithm header
+├── bellman.cpp           # Bellman-Ford implementation
+├── tsm.h                 # TSP algorithm header
+├── tsm.cpp               # TSP Branch and Bound implementation
+└── README.md             # This file
 ```
 
-### Các chức năng chính
+### Key Features
 
-#### 1. Thuật toán Bellman-Ford
-- **Hàm `BF()`**: Thực hiện một vòng lặp relaxation của thuật toán Bellman-Ford
-  - Khởi tạo mảng khoảng cách khi lần đầu gọi
-  - Cập nhật khoảng cách ngắn nhất và đỉnh trước
-  - Sử dụng giá trị 100000 để đại diện cho vô cực
+#### 1. Bellman-Ford Algorithm
+- **`BF()` Function**: Performs one relaxation iteration of Bellman-Ford algorithm
+  - Initializes distance array on first call
+  - Updates shortest distances and predecessor array
+  - Uses 100000 as infinity representation
 
-- **Hàm `BF_Path()`**: Tìm đường đi ngắn nhất giữa hai đỉnh
-  - Chạy BF() trong n-1 vòng lặp
-  - Truy vết đường đi từ mảng predecessor
-  - Trả về chuỗi đường đi dạng "A->B->C->D"
+- **`BF_Path()` Function**: Finds shortest path between two vertices
+  - Executes BF() for n-1 iterations
+  - Backtracks path using predecessor array
+  - Returns path string in format "A->B->C->D"
 
-**Đặc điểm kỹ thuật:**
-- Độ phức tạp: O(V×E)
-- Xử lý đồ thị có cạnh âm
-- Đỉnh được đặt tên bằng ký tự 'A', 'B', 'C'...
+**Technical Specifications:**
+- Time Complexity: O(V×E)
+- Handles graphs with negative edges
+- Vertices labeled as characters 'A', 'B', 'C'...
 
-#### 2. Thuật toán TSP (Branch and Bound)
-- **Hàm `firstMin()` và `secondMin()`**: Tìm cạnh nhỏ nhất và nhỏ thứ hai từ một đỉnh
-  - Dùng để tính cận dưới (lower bound)
+#### 2. TSP (Branch and Bound)
+- **`firstMin()` & `secondMin()` Functions**: Find smallest and second smallest edges from a vertex
+  - Used for lower bound calculation
 
-- **Hàm `TSPP()`**: Hàm đệ quy giải TSP
-  - Tính cận dưới: (tổng cạnh min + tổng cạnh min thứ 2) / 2
-  - Cắt tỉa nhánh khi cận dưới >= kết quả tốt nhất hiện tại
-  - Backtracking để thử tất cả các khả năng
+- **`TSPP()` Function**: Recursive TSP solver
+  - Calculates lower bound: (sum of min edges + sum of 2nd min edges) / 2
+  - Prunes branches when lower bound ≥ current best result
+  - Implements backtracking to explore all possibilities
 
-- **Hàm `TSP()`**: Khởi tạo và giải TSP từ một đỉnh xuất phát
+- **`TSP()` Function**: Initializes and solves TSP from a starting vertex
   
-- **Hàm `Traveling()`**: Tìm chu trình tốt nhất
-  - Thử tất cả các đỉnh xuất phát
-  - Định dạng lại kết quả theo đỉnh bắt đầu mong muốn
+- **`Traveling()` Function**: Finds optimal tour
+  - Tests all possible starting vertices
+  - Reformats result to begin from specified vertex
 
-**Đặc điểm kỹ thuật:**
-- Độ phức tạp: O(n!)
-- Tối ưu hóa bằng cắt tỉa nhánh
-- Đảm bảo tìm được lời giải tối ưu
+**Technical Specifications:**
+- Time Complexity: O(n!)
+- Optimized with branch pruning
+- Guarantees optimal solution
 
-### Cách biên dịch và chạy
+### Build & Run
 
-#### Yêu cầu hệ thống
-- Compiler: g++ (MinGW trên Windows hoặc GCC trên Linux/Mac)
-- C++ Standard: C++11 trở lên
+#### Requirements
+- Compiler: g++ (MinGW on Windows or GCC on Linux/Mac)
+- C++ Standard: C++11 or higher
 
-#### Biên dịch
+#### Compilation
 ```bash
-# Sử dụng g++
+# Using g++
 g++ -o main.exe main.cpp bellman.cpp tsm.cpp
 
-# Hoặc sử dụng task build có sẵn trong VS Code
-# Nhấn Ctrl+Shift+B
+# Or use VS Code build task
+# Press Ctrl+Shift+B
 ```
 
-#### Chạy chương trình
+#### Execution
 ```bash
-# Trên Windows
+# Windows
 .\main.exe
 
-# Trên Linux/Mac
+# Linux/Mac
 ./main
 ```
 
-### Ví dụ sử dụng
+### Usage Examples
 
-#### Test Case 1: Bellman-Ford từng bước
+#### Test Case 1: Step-by-Step Bellman-Ford
 ```cpp
-// Đồ thị G2 với 8 đỉnh
+// Graph G2 with 8 vertices
 int G2[8][8] = {
     {0, 10, 5, 100000, 100000, 100000, 100000, 100000},
     {100000, 0, 2, 1, 100000, 100000, 100000, 100000},
     // ...
 };
 
-// Chạy từng iteration và in kết quả
+// Run each iteration and print results
 for (int i = 0; i < 7; i++) {
     BF(G2, 8, 'A', BF_Value, BF_Previous);
-    // In BF_Value và BF_Previous
+    // Print BF_Value and BF_Previous arrays
 }
 ```
 
-#### Test Case 2: Tìm đường đi ngắn nhất
+#### Test Case 2: Finding Shortest Path
 ```cpp
-// Tìm đường từ A đến D trong đồ thị G1
+// Find path from A to D in graph G1
 cout << BF_Path(G1, 12, 'A', 'D');
-// Output: A->B->C->D (hoặc đường đi ngắn nhất tương ứng)
+// Output: A->B->C->D (or corresponding shortest path)
 ```
 
-#### Test Case 3: Traveling Salesman Problem
+#### Test Case 3: Solving TSP
 ```cpp
-// Tìm chu trình TSP bắt đầu từ A
+// Find TSP tour starting from A
 cout << Traveling(G, 12, 'A');
-// Output: A->B->..->Z->A với tổng chi phí nhỏ nhất
+// Output: A->B->..->Z->A with minimum total cost
 ```
 
-### Cấu trúc dữ liệu
+### Data Structures
 
-#### Biểu diễn đồ thị
-- Ma trận kề (Adjacency Matrix): `int graph[V][V]`
-- Kích thước tối đa: 20×20
-- Giá trị 100000: Đại diện cho vô cực (không có cạnh nối)
-- Đỉnh: Ký tự 'A' đến 'Z' (chuyển đổi thành chỉ số 0-25)
+#### Graph Representation
+- Adjacency Matrix: `int graph[V][V]`
+- Maximum size: 20×20
+- Value 100000: Represents infinity (no edge exists)
+- Vertices: Characters 'A' to 'Z' (converted to indices 0-25)
 
-#### Mảng dữ liệu
-- `BFValue[]`: Lưu khoảng cách ngắn nhất từ đỉnh nguồn
-- `BFPre[]`: Lưu đỉnh trước trong đường đi ngắn nhất
-- `visited[]`: Đánh dấu các đỉnh đã thăm (TSP)
-- `finalPath[]`: Lưu chu trình tốt nhất tìm được (TSP)
+#### Arrays
+- `BFValue[]`: Stores shortest distances from source vertex
+- `BFPre[]`: Stores predecessor vertices in shortest path
+- `visited[]`: Marks visited vertices (TSP)
+- `finalPath[]`: Stores the best tour found (TSP)
 
-### Thuật toán chi tiết
+### Algorithm Details
 
 #### Bellman-Ford Algorithm
-1. **Khởi tạo**: Đặt khoảng cách đến đỉnh nguồn = 0, các đỉnh khác = ∞
-2. **Relaxation**: Lặp (n-1) lần, với mỗi cạnh (u,v):
-   - Nếu dist[u] + weight(u,v) < dist[v]
-   - Cập nhật dist[v] = dist[u] + weight(u,v)
-   - Ghi nhận predecessor[v] = u
-3. **Truy vết**: Đi ngược từ đỉnh đích về đỉnh nguồn qua mảng predecessor
+1. **Initialization**: Set distance to source = 0, all others = ∞
+2. **Relaxation**: Iterate (n-1) times, for each edge (u,v):
+   - If dist[u] + weight(u,v) < dist[v]
+   - Update dist[v] = dist[u] + weight(u,v)
+   - Record predecessor[v] = u
+3. **Path Reconstruction**: Backtrack from destination to source using predecessor array
 
 #### TSP Branch and Bound
-1. **Tính cận dưới**: 
-   - Với mỗi đỉnh, lấy 2 cạnh nhỏ nhất
-   - Lower Bound = (Σ(min1 + min2) cho tất cả đỉnh) / 2
+1. **Lower Bound Calculation**: 
+   - For each vertex, find 2 smallest edges
+   - Lower Bound = (Σ(min1 + min2) for all vertices) / 2
 
-2. **Nhánh (Branching)**:
-   - Thử thăm mỗi đỉnh chưa được thăm
-   - Tạo nhánh mới cho mỗi lựa chọn
+2. **Branching**:
+   - Try visiting each unvisited vertex
+   - Create new branch for each choice
 
-3. **Cận (Bounding)**:
-   - Tính cận dưới mới cho nhánh hiện tại
-   - Nếu cận >= kết quả tốt nhất → Cắt tỉa nhánh
+3. **Bounding**:
+   - Calculate new lower bound for current branch
+   - If bound ≥ best result → Prune branch
 
 4. **Backtracking**:
-   - Quay lui và thử các nhánh khác
-   - Cập nhật kết quả tốt nhất khi tìm được chu trình
+   - Return and try other branches
+   - Update best result when Hamiltonian cycle found
 
-### Kết quả mong đợi
+### Expected Output
 
-Chương trình sẽ in ra:
-1. **Bellman-Ford từng bước**: Hiển thị BF_Value và BF_Previous sau mỗi iteration
-2. **Đường đi ngắn nhất**: Chuỗi đỉnh từ nguồn đến đích (VD: "A->B->C->D")
-3. **Chu trình TSP tối ưu**: Chu trình thăm tất cả các đỉnh với tổng chi phí nhỏ nhất
+The program produces:
+1. **Step-by-Step Bellman-Ford**: Displays BF_Value and BF_Previous after each iteration
+2. **Shortest Path**: Vertex sequence from source to destination (e.g., "A->B->C->D")
+3. **Optimal TSP Tour**: Cycle visiting all vertices with minimum total cost
 
-### Lưu ý kỹ thuật
+### Technical Notes
 
-- Giá trị 100000 được dùng làm "vô cực" cho các cạnh không tồn tại
-- Đỉnh được đánh số từ 'A', chuyển đổi thành index: `start - 'A'`
-- TSP chỉ áp dụng cho đồ thị đầy đủ (complete graph)
-- Bellman-Ford có thể xử lý cạnh âm nhưng không có chu trình âm
+- Value 100000 represents "infinity" for non-existent edges
+- Vertices numbered from 'A', converted to index: `start - 'A'`
+- TSP only applicable to complete graphs
+- Bellman-Ford handles negative edges but not negative cycles
 
-### Giới hạn
+### Limitations
 
-- Số đỉnh tối đa: 20 (giới hạn mảng)
-- Đỉnh phải nằm trong khoảng 'A' đến 'T' (20 ký tự đầu)
-- Trọng số cạnh: Số nguyên trong phạm vi int
-- TSP: Độ phức tạp tăng nhanh với số đỉnh lớn (>15)
+- Maximum vertices: 20 (array limit)
+- Vertices must be in range 'A' to 'T' (first 20 characters)
+- Edge weights: Integers within int range
+- TSP: Complexity grows rapidly with vertices >15
 
-### Tác giả
-- Môn học: Cấu trúc Dữ liệu (DS_CO1007)
-- Học kỳ: 232
-- Năm: Năm 1 Đại học
+### Author
+- Course: Data Structures (DS_CO1007)
+- Semester: 232
+- Academic Year: Year 1
 
-### Tài liệu tham khảo
+### References
 - Introduction to Algorithms (CLRS) - Bellman-Ford Algorithm
 - Traveling Salesman Problem - Branch and Bound Method
 - Graph Algorithms - Shortest Path and Optimization
 
 ---
 
-**Ngày hoàn thành**: Tháng 1/2026
+**Completion Date**: January 2026
